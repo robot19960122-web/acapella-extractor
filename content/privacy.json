@@ -1,42 +1,45 @@
 {
-  "title": "Acapella Extractor Privacy Policy",
-  "description": "See when your song stays on your device, when it is sent to the server and how to make a privacy request.",
+  "title": "Privacy Policy — Acapella Extractor",
+  "description": "Privacy Policy for Acapella Extractor: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "How your audio and the information you provide are used.",
+  "heroText": "This page states the privacy policy for Acapella Extractor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "audio",
-      "title": "Where Your Audio Goes",
-      "body": "The free tool processes your song on your own device and never uploads it. Each paid cloud song sends your input to the site's server for separation."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser, or Replicate for the paid tools that run on a server; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "account",
-      "title": "Purchases and Messages",
-      "body": "Paid checkout involves sign-in and uses order details to provide what you bought. If you send a support message, its details are used to respond to your request."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser, or Replicate for the paid tools that run on a server handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
     },
     {
-      "id": "requests",
-      "title": "Privacy Requests",
-      "body": "Use the [privacy contact form](/contact/) to ask about access or deletion, and include the email associated with your purchase if relevant. For browser storage, see the [cookie policy](/cookies/)."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Acapella Extractor",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Privacy",
-        "item": "https://site.example/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-11"
   }
 }

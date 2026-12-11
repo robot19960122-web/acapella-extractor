@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-72e19546-74a-acapella-extrac.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "acapella-extractor-preview"
+database_id = "6ed00c40-1381-4228-89d2-0ebefdbc48db"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "acapella-extractor-production"
+database_id = "90236c01-e9a8-4616-83fa-1a656eb50c7c"

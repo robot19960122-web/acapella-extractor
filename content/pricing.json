@@ -8,48 +8,13 @@
       "label": "Extract vocals free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Choose Mix monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "mix"
-    },
-    {
-      "label": "Choose Mix yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "mix_yearly"
-    },
-    {
-      "label": "Choose Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Choose Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly"
-    },
-    {
-      "label": "Get the 7-Day Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "7_day_pass"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Choose a Plan",
-      "body": "Cloud songs are paid only and use a stronger cloud model. Sign in at checkout.",
+      "body": "Free processing is available now. Paid cloud separation is coming soon.",
       "items": [
         {
           "title": "Free",

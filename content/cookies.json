@@ -1,37 +1,25 @@
 {
-  "title": "Acapella Extractor Cookie Policy",
-  "description": "What browser storage is for and what clearing it can change.",
+  "title": "Cookie Policy — Acapella Extractor",
+  "description": "Cookie Policy for Acapella Extractor: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "Browser storage is separate from the audio you open in the tool.",
+  "heroText": "This page states the cookie policy for Acapella Extractor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "storage",
-      "title": "What Cookies Can Store",
-      "body": "Cookies and similar browser storage can keep a session active during sign-in and checkout. See the [privacy policy](/privacy/) for how the site handles audio."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "settings",
-      "title": "Manage Browser Storage",
-      "body": "You can block or clear site data in your browser settings. This may sign you out or interrupt checkout; use the [contact form](/contact/) if you need help with an order."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Acapella Extractor",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cookies",
-        "item": "https://site.example/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }

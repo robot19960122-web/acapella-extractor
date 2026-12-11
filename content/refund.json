@@ -1,37 +1,25 @@
 {
-  "title": "Acapella Extractor Refund Policy",
-  "description": "Find out when an undelivered purchase is refunded and what to include in your request.",
+  "title": "Refund Policy — Acapella Extractor",
+  "description": "Refund Policy for Acapella Extractor: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "If we can't deliver what you paid for, we'll refund the purchase.",
+  "heroText": "This page states the refund policy for Acapella Extractor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "request",
-      "title": "Request a Refund",
-      "body": "Use the [contact form](/contact/) and include your order reference, purchase email and a short description of what went wrong. Do not include your full card number or attach your song."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "renewal",
-      "title": "Stopping Future Charges",
-      "body": "Cancel a subscription to stop its next renewal. Cancelling does not itself request a refund for a past payment; see [billing questions](/pricing/) for how cancellation works."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Acapella Extractor",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Refunds",
-        "item": "https://site.example/refund/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-11"
   }
 }

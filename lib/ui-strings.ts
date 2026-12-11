@@ -17,8 +17,32 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  isolate: "Isolate vocals",
+  chooseSong: "Choose song",
+  changeSong: "Change song",
+  chooseFirst: "Choose a song first",
+  dropSong: "Drop an MP3 or PCM WAV here",
+  badFile: "Choose a playable MP3 or PCM WAV.",
+  longFile: "This song is too long. Trim it and try again.",
+  bigFile: "This file is too large. Trim it and try again.",
+  engineError: "Could not isolate vocals. Try again with the page open.",
+  openingSong: "Opening song",
+  loadingModel: "Loading separation model",
+  separating: "Separating vocals",
+  progress: "Vocal separation progress",
+  cancelJob: "Cancel separation",
+  stem: "Vocal stem",
+  waveform: "Waveform of the isolated vocal stem",
+  seek: "Playback position",
+  pauseStem: "Pause vocal stem",
+  playStem: "Play vocal stem",
+  exportWav: "Export PCM WAV",
+  playError: "Could not play the vocal stem. Try again or export the WAV.",
+  skip: "Skip to content",
+  menu: "Menu",
+  navigation: "Site navigation",
+  privacyHint: "Your song stays on this device.",
+  faq: "Frequently asked questions",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -1,0 +1,94 @@
+{
+  "title": "Acapella Extractor — Free Vocal Separation",
+  "description": "Acapella Extractor isolates vocals from MP3 or PCM WAV for free. Preview the result and save a PCM WAV without uploading your song.",
+  "h1": "Acapella Extractor",
+  "heroText": "Acapella Extractor makes isolated vocals on your own device without uploading your song. Local processing is free, with no sign-in and no daily limit.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Isolate vocals",
+      "body": "Start with one song saved on your device."
+    },
+    {
+      "id": "how-it-works",
+      "title": "From song to stem",
+      "body": "A vocal stem is the voice on its own track, so you can edit it separately from the mix.",
+      "steps": [
+        {
+          "title": "Wait for the file to open",
+          "body": "The browser reads the complete recording before vocal separation starts. See [how browsers read audio](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) (read December 11, 2026)."
+        },
+        {
+          "title": "Watch the current stage",
+          "body": "The first run needs a model download, so start with a stable connection. Follow the progress on the page; wait time depends on your device and the song. See [the browser processing documentation](https://github.com/sevagh/demucs.cpp/tree/main/src_wasm) (read December 11, 2026)."
+        },
+        {
+          "title": "Listen and save",
+          "body": "Play the audio preview, then save the stem before closing the page. Import it into your audio editor on a separate track; line it up with the original recording if you're keeping the original arrangement."
+        }
+      ]
+    },
+    {
+      "id": "audio-example",
+      "title": "What to listen for",
+      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result.",
+      "steps": [
+        {
+          "title": "Start with a quiet gap",
+          "body": "Listen between lines for a faint drum hit or a chord that should have dropped away. That's instrumental bleed. A gap you plan to cut won't matter as much as a drum hit under a word."
+        },
+        {
+          "title": "Check a busy chorus",
+          "body": "Listen for swallowed consonants or a tail that drops away too early. If only the chorus has distracting artifacts, try using a cleaner verse in your edit."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and limits",
+      "body": "Use an MP3 or PCM WAV audio file. The export is PCM WAV. A streaming link won't work, and renaming a file doesn't change its encoding.",
+      "items": [
+        {
+          "title": "If the browser can't read it",
+          "body": "Check that the original plays all the way through. If it doesn't, replace the source copy. If it plays but won't open here, export it again or [ask for help](/contact/)."
+        },
+        {
+          "title": "Paid cloud processing",
+          "body": "Each cloud song sends your input to the site's server for a stronger cloud model. No cloud songs are free."
+        },
+        {
+          "title": "Mix",
+          "body": "Get 40 cloud songs a month for $9 a month. You'll sign in when you buy. [See cloud plans](/pricing/)."
+        },
+        {
+          "title": "When Mix runs out",
+          "body": "You've used this month's cloud song allowance. Move to Studio or keep working on your device."
+        }
+      ]
+    },
+    {
+      "id": "site-info",
+      "title": "About this site",
+      "body": "An independent site run by its owner. Read [about the site](/about/), [how files are handled](/privacy/), and the [terms of use](/terms/)."
+    },
+    {
+      "id": "try-it",
+      "title": "Ready for your song?",
+      "body": "[Isolate vocals](/#tool)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Acapella Extractor",
+    "url": "https://site.example/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  }
+}

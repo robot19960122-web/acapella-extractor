@@ -1,0 +1,42 @@
+{
+  "title": "Acapella Extractor Privacy Policy",
+  "description": "See when your song stays on your device, when it is sent to the server and how to make a privacy request.",
+  "h1": "Privacy Policy",
+  "heroText": "How your audio and the information you provide are used.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Where Your Audio Goes",
+      "body": "The free tool processes your song on your own device and never uploads it. Each paid cloud song sends your input to the site's server for separation."
+    },
+    {
+      "id": "account",
+      "title": "Purchases and Messages",
+      "body": "Paid checkout involves sign-in and uses order details to provide what you bought. If you send a support message, its details are used to respond to your request."
+    },
+    {
+      "id": "requests",
+      "title": "Privacy Requests",
+      "body": "Use the [privacy contact form](/contact/) to ask about access or deletion, and include the email associated with your purchase if relevant. For browser storage, see the [cookie policy](/cookies/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acapella Extractor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

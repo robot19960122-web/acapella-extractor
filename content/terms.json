@@ -1,0 +1,42 @@
+{
+  "title": "Acapella Extractor Terms of Use",
+  "description": "Read the terms for processing songs, using separated vocals and buying cloud processing.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover the songs you process and the results you use.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "rights",
+      "title": "Use Audio You May Process",
+      "body": "Only process audio you have permission or a legal right to use. Separating a vocal does not give you permission to publish it or use it in a remix."
+    },
+    {
+      "id": "results",
+      "title": "Separation Results Vary",
+      "body": "Some instruments may remain audible in the voice track. No particular level of separation or processing time is guaranteed."
+    },
+    {
+      "id": "orders",
+      "title": "Paid Orders",
+      "body": "Check the [plan terms and allowances](/pricing/) before buying. The [refund policy](/refund/) explains how to request help with a purchase."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acapella Extractor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

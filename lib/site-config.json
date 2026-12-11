@@ -6,572 +6,316 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Acapella Extractor — Free Vocal Separation",
-    "description": "Acapella Extractor isolates vocals from MP3 or PCM WAV for free. Preview the result and save a PCM WAV without uploading your song.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "0b3e32c3c72e84beefd2e1d2afae5cecfabca724f32fdb6c57884d8e669bf091",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:4fe235db9ee8b89436743bfde519100c1c6689189725d74422e1155957de0ff3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Acapella Extractor Pricing",
-    "description": "Acapella Extractor pricing for free device processing, cloud subscriptions and a one-time pass.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:d0681e642d7eb7e38a997b50a992d038415c87ecb10d40047d80345793189636",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "Acapella Extractor: About the Site",
-    "description": "Find out how vocal extraction works and who runs Acapella Extractor.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5dc45d128c819055b3549c5ca6f19afc1f5c058a82b0b3b54661ca343e48f9ff",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:aa021305446a20bfb9b2101ac58e01a4e9ec23c6b996b8b68ad9e1edb164250b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Acapella Extractor — Contact",
-    "description": "Contact Acapella Extractor about file formats, separation errors, billing, or privacy requests.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "72050625f8fedda6e387473efbc520f55dc437dc97f74b1f86acbdd270478696",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4cec765ccbea5b8011a41e6503bbc085131bd00283eb6798f3fc6d6ba9c0a006",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Acapella Extractor Privacy Policy",
-    "description": "See when your song stays on your device, when it is sent to the server and how to make a privacy request.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1ea0b4c9cef70ab88cd6bf705c89d5a8341ada52c47fc7b9db12504535a59cc6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7d0dd5a2c782fdd7bf3bba2bb5c0520ca7643e22c1fa1ae50d308c7844d46497",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Acapella Extractor Terms of Use",
-    "description": "Read the terms for processing songs, using separated vocals and buying cloud processing.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4d49ac60baa25870269807c8d406bd8cbb12f94a7bed94ba8329e7b300cd7408",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b0371fc38a2c07795fb68a50d4b8a75d6d824290f71801a547a82ed448aad368",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Acapella Extractor Cookie Policy",
-    "description": "What browser storage is for and what clearing it can change.",
-    "index": false,
-    "canonical": "/https://site.example/cookies/",
-    "navLabel": "Acapella Extractor Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7cf955e0efc866aceb32740def919688051aaab994993c08350e7898958c1304",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:120191311cef4ccc101dc6e79ab6c2050e13c0ebb4569276960d38f9c99182d9",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Acapella Extractor Refund Policy",
-    "description": "Find out when an undelivered purchase is refunded and what to include in your request.",
-    "index": false,
-    "canonical": "/https://site.example/refund/",
-    "navLabel": "Acapella Extractor Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "830910f292f6b491e0198820b26721d36131c3dc31126acae3575ccb47119437",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2e6e94673ca3e07d491d363565dc1dc8fbadd46027bf3bc3b9e9b9eb765f87cd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Acapella Extractor — Free Vocal Separation",
+      "description": "Acapella Extractor isolates vocals from MP3 or PCM WAV for free. Preview the result and save a PCM WAV without uploading your song.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0b3e32c3c72e84beefd2e1d2afae5cecfabca724f32fdb6c57884d8e669bf091",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:4fe235db9ee8b89436743bfde519100c1c6689189725d74422e1155957de0ff3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Acapella Extractor Pricing",
+      "description": "Acapella Extractor pricing for free device processing, cloud subscriptions and a one-time pass.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "3fb4e0878ea864a8f42f1dacaa8609b7fb430af30e429fa6623165e0f083a507",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:d0681e642d7eb7e38a997b50a992d038415c87ecb10d40047d80345793189636",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "Acapella Extractor: About the Site",
+      "description": "Find out how vocal extraction works and who runs Acapella Extractor.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5dc45d128c819055b3549c5ca6f19afc1f5c058a82b0b3b54661ca343e48f9ff",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:aa021305446a20bfb9b2101ac58e01a4e9ec23c6b996b8b68ad9e1edb164250b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Acapella Extractor — Contact",
+      "description": "Contact Acapella Extractor about file formats, separation errors, billing, or privacy requests.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "72050625f8fedda6e387473efbc520f55dc437dc97f74b1f86acbdd270478696",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4cec765ccbea5b8011a41e6503bbc085131bd00283eb6798f3fc6d6ba9c0a006",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Acapella Extractor Privacy Policy",
+      "description": "See when your song stays on your device, when it is sent to the server and how to make a privacy request.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1ea0b4c9cef70ab88cd6bf705c89d5a8341ada52c47fc7b9db12504535a59cc6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7d0dd5a2c782fdd7bf3bba2bb5c0520ca7643e22c1fa1ae50d308c7844d46497",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Acapella Extractor Terms of Use",
+      "description": "Read the terms for processing songs, using separated vocals and buying cloud processing.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4d49ac60baa25870269807c8d406bd8cbb12f94a7bed94ba8329e7b300cd7408",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b0371fc38a2c07795fb68a50d4b8a75d6d824290f71801a547a82ed448aad368",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Acapella Extractor Cookie Policy",
+      "description": "What browser storage is for and what clearing it can change.",
+      "index": false,
+      "canonical": "/https://site.example/cookies/",
+      "navLabel": "Acapella Extractor Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7cf955e0efc866aceb32740def919688051aaab994993c08350e7898958c1304",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:120191311cef4ccc101dc6e79ab6c2050e13c0ebb4569276960d38f9c99182d9",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Acapella Extractor Refund Policy",
+      "description": "Find out when an undelivered purchase is refunded and what to include in your request.",
+      "index": false,
+      "canonical": "/https://site.example/refund/",
+      "navLabel": "Acapella Extractor Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "830910f292f6b491e0198820b26721d36131c3dc31126acae3575ccb47119437",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2e6e94673ca3e07d491d363565dc1dc8fbadd46027bf3bc3b9e9b9eb765f87cd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#eef4f5",
-  "surface": "#b9dfe3",
-  "text": "#102e36",
-  "accent": "#005767",
-  "font": "Public Sans, sans-serif"
-},
-  "visual": {
-  "navigationModel": "",
-  "radiusFamily": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.35,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#eef4f5",
     "surface": "#b9dfe3",
     "text": "#102e36",
     "accent": "#005767",
-    "secondary": "#d9ecee",
-    "gradient": {
-      "angle": 150,
-      "from": "#d1e1e4",
-      "to": "#a7c5ca"
+    "font": "Public Sans, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "",
+    "radiusFamily": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#eef4f5",
+      "surface": "#b9dfe3",
+      "text": "#102e36",
+      "accent": "#005767",
+      "secondary": "#d9ecee",
+      "gradient": {
+        "angle": 150,
+        "from": "#d1e1e4",
+        "to": "#a7c5ca"
+      },
+      "font": "Public Sans, sans-serif",
+      "headingFont": "Onest, sans-serif"
     },
-    "font": "Public Sans, sans-serif",
-    "headingFont": "Onest, sans-serif"
-  },
-  "variantDefaults": {
-    "tool": "",
-    "pricing": "",
-    "legal": "",
-    "result": "",
-    "primary": "Primary button, solid deep teal, hover and pressed deepen, f",
-    "secondary": "Secondary button, pale fill and 2px edge, darker hover and p",
-    "disabled": "Not-ready disabled button retains teal shape and muted fill,",
-    "upload": "Upload area with 2px dashed edge and Choose song button, str",
-    "input": "Text input with 2px edge, hover darkens, focus ring, errors",
-    "select": "Select dropdown has 2px edge, custom chevron and focus ring.",
-    "slider": "Slider with visible track and thumb plus readout, focus outl"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "tool": "",
+      "pricing": "",
+      "legal": "",
+      "result": "",
+      "primary": "Primary button, solid deep teal, hover and pressed deepen, f",
+      "secondary": "Secondary button, pale fill and 2px edge, darker hover and p",
+      "disabled": "Not-ready disabled button retains teal shape and muted fill,",
+      "upload": "Upload area with 2px dashed edge and Choose song button, str",
+      "input": "Text input with 2px edge, hover darkens, focus ring, errors",
+      "select": "Select dropdown has 2px edge, custom chevron and focus ring.",
+      "slider": "Slider with visible track and thumb plus readout, focus outl"
     },
-    "textureOpacity": 0
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The voice gets its own track",
+      "lede": "Hear and save the vocal from a song without sending the original anywhere."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "The voice gets its own track",
-    "lede": "Hear and save the vocal from a song without sending the original anywhere."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "group",
-        "variant": "布局组件的工具首屏：标题与工具合为一个区段，介绍在工具下",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "整块潮青工作面，结果在启动控件下显影，无空结果栏",
-            "source": "tool",
-            "capability": "isolate-vocals"
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "steps",
-            "source": "how-it-works"
-          },
-          {
-            "type": "prose",
-            "source": "audio-example"
-          },
-          {
-            "type": "media",
-            "source": "audio-example"
-          }
-        ]
-      },
-      {
-        "type": "aside",
-        "children": [
-          {
-            "type": "prose",
-            "source": "formats-and-limits"
-          },
-          {
-            "type": "prose",
-            "source": "site-info"
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "source": "try-it"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "method"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "owner"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "原生平台联系表单，非自定义工具绑定"
-        },
-        {
-          "type": "prose",
-          "source": "file-help"
-        },
-        {
-          "type": "prose",
-          "source": "billing-privacy"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "audio"
-        },
-        {
-          "type": "prose",
-          "source": "account"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "rights"
-        },
-        {
-          "type": "prose",
-          "source": "results"
-        },
-        {
-          "type": "prose",
-          "source": "orders"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "storage"
-        },
-        {
-          "type": "prose",
-          "source": "settings"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "request"
-        },
-        {
-          "type": "prose",
-          "source": "renewal"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -632,207 +376,483 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "原生平台联系表单，非自定义工具绑定"
+          },
+          {
+            "type": "prose",
+            "source": "file-help"
+          },
+          {
+            "type": "prose",
+            "source": "billing-privacy"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "audio"
+          },
+          {
+            "type": "prose",
+            "source": "account"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "prose",
+            "source": "results"
+          },
+          {
+            "type": "prose",
+            "source": "orders"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "storage"
+          },
+          {
+            "type": "prose",
+            "source": "settings"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "renewal"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "布局组件的工具首屏：标题与工具合为一个区段，介绍在工具下",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "整块潮青工作面，结果在启动控件下显影，无空结果栏",
+                "source": "tool",
+                "capability": "isolate-vocals"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works"
+              },
+              {
+                "type": "prose",
+                "source": "audio-example"
+              },
+              {
+                "type": "media",
+                "source": "audio-example"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "children": [
+              {
+                "type": "prose",
+                "source": "formats-and-limits"
+              },
+              {
+                "type": "prose",
+                "source": "site-info"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "source": "try-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "isolate-vocals",
-    "title": "Isolate vocals",
-    "jtbd": "Isolate vocals from one local MP3 or PCM WAV song in the browser without uploading it, play the extracted vocal stem, and export it as a PCM WAV file.",
-    "inputs": [
-      {
-        "id": "song",
-        "kind": "file",
-        "label": "Choose song",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "One complete 3–5 minute vocal mix, about 4–12 MB MP3 or 30–60 MB PCM WAV."
-        }
-      }
-    ],
-    "output": {
-      "label": "Vocal stem",
-      "description": "A full-length isolated vocal waveform and one Play vocal stem / Pause vocal stem toggle, with Export PCM WAV. Show the current processing stage and real progress. Use overlapping chunks in a worker an"
-    },
-    "acceptance": [
-      {
-        "id": "wav-loop",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-tool-output]",
-            "attr": "data-stem-ready",
-            "value": "true",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "Play vocal stem"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "click",
-            "target": "Pause vocal stem"
-          },
-          {
-            "do": "assert-count",
-            "target": "button[aria-label='Play vocal stem']",
-            "min": 1,
-            "max": 1
-          },
-          {
-            "do": "download",
-            "target": "Export PCM WAV",
-            "type": "wav",
-            "minSeconds": 4
-          }
-        ],
-        "files": {
-          "song": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+    {
+      "id": "isolate-vocals",
+      "title": "Isolate vocals",
+      "jtbd": "Isolate vocals from one local MP3 or PCM WAV song in the browser without uploading it, play the extracted vocal stem, and export it as a PCM WAV file.",
+      "inputs": [
+        {
+          "id": "song",
+          "kind": "file",
+          "label": "Choose song",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "One complete 3–5 minute vocal mix, about 4–12 MB MP3 or 30–60 MB PCM WAV."
           }
         }
+      ],
+      "output": {
+        "label": "Vocal stem",
+        "description": "A full-length isolated vocal waveform and one Play vocal stem / Pause vocal stem toggle, with Export PCM WAV. Show the current processing stage and real progress. Use overlapping chunks in a worker an"
       },
-      {
-        "id": "broken-wav",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Choose a playable MP3 or PCM WAV."
-          }
-        ],
-        "files": {
-          "song": {
-            "name": "broken.wav",
-            "mimeType": "audio/wav",
-            "base64": "bm90IGF1ZGlv"
+      "acceptance": [
+        {
+          "id": "wav-loop",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-stem-ready",
+              "value": "true",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play vocal stem"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "Pause vocal stem"
+            },
+            {
+              "do": "assert-count",
+              "target": "button[aria-label='Play vocal stem']",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "do": "download",
+              "target": "Export PCM WAV",
+              "type": "wav",
+              "minSeconds": 4
+            }
+          ],
+          "files": {
+            "song": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
         },
-        "expectedState": "error"
-      }
+        {
+          "id": "broken-wav",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose a playable MP3 or PCM WAV."
+            }
+          ],
+          "files": {
+            "song": {
+              "name": "broken.wav",
+              "mimeType": "audio/wav",
+              "base64": "bm90IGF1ZGlv"
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "启动后仅请求带版本号的 Demucs.cpp 模块和经过验证的模型静态资源，在设备上缓存。歌曲及文件名不得传出。成功用例的固定文件名与编码是验收运行器明确支持的替换标记：运行器将其换成四秒可播放音频，不把空数据头交给工具；生产代码不识别此标记或对其走捷径。该用例只验证操作闭环；另用有权处理的真实歌曲在桌面和手机上试听分离，并检查请求中没有歌曲内容或文件名。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Isolate vocals from one local MP3 or PCM WAV song in the browser without uploading it, play the extracted vocal stem, and export it as a PCM WAV file."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "启动后仅请求带版本号的 Demucs.cpp 模块和经过验证的模型静态资源，在设备上缓存。歌曲及文件名不得传出。成功用例的固定文件名与编码是验收运行器明确支持的替换标记：运行器将其换成四秒可播放音频，不把空数据头交给工具；生产代码不识别此标记或对其走捷径。该用例只验证操作闭环；另用有权处理的真实歌曲在桌面和手机上试听分离，并检查请求中没有歌曲内容或文件名。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Isolate vocals from one local MP3 or PCM WAV song in the browser without uploading it, play the extracted vocal stem, and export it as a PCM WAV file."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "2a81b7e6edd1311da0ae140182bcee56e4e365e354600d4a7fc2b4da3e0a6343",
   "assetPlan": [
-  {
-    "path": "/images/entities/best-fit.svg",
-    "subject": "Best fit",
-    "purpose": "",
-    "alt": "Best fit",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Best fit",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/commitment.svg",
-    "subject": "Commitment",
-    "purpose": "",
-    "alt": "Commitment",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Commitment",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/best-fit.svg",
+      "subject": "Best fit",
+      "purpose": "",
+      "alt": "Best fit",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Best fit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/commitment.svg",
+      "subject": "Commitment",
+      "purpose": "",
+      "alt": "Commitment",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Commitment",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#EEF4F5;--surface:#B9DFE3;--surface-alt:#D9ECEE;--text:#102E36;--accent:#005767;--on-accent:#fff;--line:#396A73;--radius:14px;--control-radius:6px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif;line-height:1.55}h1,h2,h3{font-family:Onest,sans-serif;letter-spacing:-.035em} .ss-tool{background:var(--surface);border-radius:var(--radius)}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--control-radius)}.ss-drop:hover,.ss-drop.is-dragover{background:#A5D0D6;border-color:var(--accent)}.ss-drop.is-dragover{border-style:solid}.ss-primary,.ss-secondary{border:2px solid var(--accent);border-radius:var(--control-radius);transition:background-color 140ms ease}.ss-primary{background:var(--accent);color:var(--on-accent)}.ss-primary:hover{background:#004957}.ss-primary:active{background:#003843}.ss-secondary{background:var(--background);color:var(--accent)}.ss-secondary:hover{background:#D0E4E8}.ss-secondary:active{background:#ADCED4}.ss-primary[aria-disabled=true],button:disabled{background:#94BAC1;color:#254852;border-color:#567B82}.ss-primary:focus-visible,.ss-secondary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #102E36;outline-offset:3px}a{color:var(--accent);text-underline-offset:.22em}[data-tool-output]{animation:stem-in 160ms ease-out;overflow-wrap:anywhere}@keyframes stem-in{from{opacity:0;transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "isolate-vocals"
+    "executableCapabilityIds": [
+      "isolate-vocals"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Not affiliated with other vocal extraction services.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "Not affiliated with other vocal extraction services."
 }

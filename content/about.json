@@ -1,0 +1,42 @@
+{
+  "title": "Acapella Extractor: About the Site",
+  "description": "Find out how vocal extraction works and who runs Acapella Extractor.",
+  "h1": "About Acapella Extractor",
+  "heroText": "For singers learning a part and producers who need the voice track before opening an audio editor.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How Separation Works",
+      "body": "The [free vocal separator](/) reads one local MP3 or PCM WAV audio file and processes it in your browser without uploading it. You get a vocal stem, the separated voice track, with an audio preview and a PCM WAV export."
+    },
+    {
+      "id": "scope",
+      "title": "One Job: Vocal Extraction",
+      "body": "The tool does not edit or remix the finished track."
+    },
+    {
+      "id": "owner",
+      "title": "Who Runs the Site",
+      "body": "An independent site run by its owner. To report a separation issue, use the [contact form](/contact/) and describe what you heard and what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acapella Extractor",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

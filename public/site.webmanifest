@@ -1,0 +1,16 @@
+{
+  "name": "Acapella Extractor",
+  "short_name": "Acapella Extractor",
+  "description": "Isolate vocals from an MP3 or WAV in your browser. Preview the stem and download an editable WAV without uploading your song.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef4f5",
+  "theme_color": "#eef4f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

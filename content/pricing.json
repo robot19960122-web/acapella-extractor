@@ -1,0 +1,163 @@
+{
+  "title": "Acapella Extractor Pricing",
+  "description": "Acapella Extractor pricing for free device processing, cloud subscriptions and a one-time pass.",
+  "h1": "Acapella Extractor Pricing",
+  "heroText": "Choose a cloud processing plan for a short project, regular mixing sessions or a larger song catalogue.",
+  "ctas": [
+    {
+      "label": "Extract vocals free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a Plan",
+      "body": "Free processing is available now. Paid cloud separation is coming soon.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Process songs on your own device with no sign-in and no count. Your audio is never uploaded."
+        },
+        {
+          "title": "Mix",
+          "body": "Recommended. $9 a month. 40 cloud songs a month."
+        },
+        {
+          "title": "Mix",
+          "body": "$7.50 a month equivalent. Save about 17%; billed $90 yearly. 40 cloud songs a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$18 a month. 100 cloud songs a month."
+        },
+        {
+          "title": "Studio",
+          "body": "$15 a month equivalent. Save about 17%; billed $180 yearly. 100 cloud songs a month."
+        },
+        {
+          "title": "7-Day Pass",
+          "body": "$5 once. Lasts 7 days. 10 cloud songs over 7 days."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare Plans",
+      "body": "Each cloud song sends your input to the site's server.",
+      "table": {
+        "caption": "Compare plans at a glance",
+        "columns": [
+          "Feature",
+          "Free",
+          "Mix",
+          "Studio",
+          "7-Day Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Best fit",
+              "Local vocal edits",
+              "Regular mixing sessions",
+              "Larger song catalogues",
+              "One short project"
+            ]
+          },
+          {
+            "cells": [
+              "Commitment",
+              "None",
+              "Monthly or yearly subscription",
+              "Monthly or yearly subscription",
+              "One-time purchase"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing Questions",
+      "body": "Cancel anytime. See the [terms of use](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my subscription renew automatically?",
+      "answer": "Yes. Your subscription renews at the end of the billing period unless you cancel."
+    },
+    {
+      "question": "Will I lose access as soon as I cancel?",
+      "answer": "No. You can use your subscription until the end of the period you paid for."
+    },
+    {
+      "question": "What happens when I use this month's song allowance?",
+      "answer": "You can keep extracting on your device, or choose a larger plan if you need more cloud songs."
+    },
+    {
+      "question": "What if my purchase isn't delivered?",
+      "answer": "If we can't deliver what you paid for, we'll refund the purchase. The [refund policy](/refund/) explains what to include in your request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Acapella Extractor",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does my subscription renew automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Your subscription renews at the end of the billing period unless you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I lose access as soon as I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can use your subscription until the end of the period you paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use this month's song allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can keep extracting on your device, or choose a larger plan if you need more cloud songs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my purchase isn't delivered?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If we can't deliver what you paid for, we'll refund the purchase. The refund policy explains what to include in your request."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

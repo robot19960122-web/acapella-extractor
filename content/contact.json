@@ -1,0 +1,52 @@
+{
+  "title": "Acapella Extractor — Contact",
+  "description": "Contact Acapella Extractor about file formats, separation errors, billing, or privacy requests.",
+  "h1": "Contact Acapella Extractor",
+  "heroText": "Use the form on this page to send a message to the owner. Replies go to the email address you enter.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "file-help",
+      "title": "Files and results",
+      "body": "For format questions, include the file type. For errors, tell us your device, browser, and the step that failed in the [vocal tool](/).",
+      "items": [
+        {
+          "title": "Unexpected results",
+          "body": "Describe the source recording, what you expected to hear, and what you heard instead. For example, tell us if the drums were still audible in the chorus. Leave the song out of the message."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Tell us what you're trying to make and what's stopping you."
+        }
+      ]
+    },
+    {
+      "id": "billing-privacy",
+      "title": "Billing and privacy",
+      "body": "For billing, include your checkout email and receipt number, not card details. For a privacy or deletion request, describe what you'd like us to address; see the [privacy policy](/privacy/)."
+    },
+    {
+      "id": "scope",
+      "title": "What we can't do",
+      "body": "We can't find recordings for you or grant permission to reuse them. This is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://site.example/contact/"
+      }
+    ]
+  }
+}

@@ -42,7 +42,7 @@
       "copyContractRef": "copy:4fe235db9ee8b89436743bfde519100c1c6689189725d74422e1155957de0ff3",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/pricing/",
@@ -848,11 +848,16 @@
     }
   ],
   "footerNote": "Not affiliated with other vocal extraction services.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "analyticsTags": {
+    "ga4": "G-BD529PNTHY"
+  },
+  "googleSiteVerification": "2mEoXEQwo01MwVN5DK_O1XCVXFZDvJO73niYKSNkzVw"
 }

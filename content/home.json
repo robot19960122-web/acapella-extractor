@@ -13,7 +13,7 @@
     {
       "id": "how-it-works",
       "title": "From song to stem",
-      "body": "A vocal stem is the voice on its own track, so you can edit it separately from the mix.",
+      "body": "The export is a vocal stem: it contains the isolated vocals, not the backing track with the vocals removed, so you can edit the vocals separately from the mix.",
       "steps": [
         {
           "title": "Wait for the file to open",

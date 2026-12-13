@@ -1,5 +1,5 @@
 const DAY = 86400000;
-const names = new Set(['page_view', 'task_start', 'task_complete', 'task_error', 'tool_job', 'export', 'cta_click']);
+const names = new Set(['page_view', 'task_start', 'task_complete', 'task_error', 'tool_job', 'export', 'cta_click', 'purchase', 'file_pick', 'preview_play', 'offer_view']);
 const paths = new Set(['/', '/pricing/', '/about/', '/contact/', '/privacy/', '/terms/', '/cookies/', '/refund/']);
 const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const reply = (status, error) => Response.json({ error }, { status, headers });
@@ -27,6 +27,7 @@ export async function events(request, env) {
   try { event = await readEvent(request); } catch { return reply(400, 'invalid_event'); }
   if (!names.has(event?.name) || !paths.has(event?.path)) return reply(400, 'invalid_event');
   if (event.name.startsWith('task_') && event.path !== '/') return reply(400, 'invalid_event');
+  const sid = typeof event.sid === "string" && /^[a-zA-Z0-9_-]{1,64}$/.test(event.sid) ? event.sid : null;
   const props = {};
   if (event.props?.probe === 1 || event.props?.probe === true || request.headers.has('x-shipsite-qa-visit')) props.probe = 1;
   if (event.name === 'page_view' && event.props?.entrance === true) props.entrance = true;
@@ -44,7 +45,7 @@ export async function events(request, env) {
       env.DB.prepare('DELETE FROM site_event_rate WHERE bucket < ?').bind(bucket),
       env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(now - 90 * DAY).toISOString()),
       env.DB.prepare('INSERT INTO site_event_rate (visitor, bucket, hits) VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET hits = min(hits + 1, 121)').bind(key, bucket),
-      env.DB.prepare('INSERT INTO shipsite_events (id, name, path, props, occurred_at) SELECT ?, ?, ?, ?, ? WHERE (SELECT hits FROM site_event_rate WHERE visitor = ? AND bucket = ?) <= 120').bind(id, event.name, event.path, JSON.stringify(props), new Date(now).toISOString(), key, bucket),
+      env.DB.prepare('INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) SELECT ?, ?, ?, ?, ?, ? WHERE (SELECT hits FROM site_event_rate WHERE visitor = ? AND bucket = ?) <= 120').bind(id, event.name, event.path, JSON.stringify(props), new Date(now).toISOString(), sid, key, bucket),
     ]);
     return write.meta.changes ? new Response(null, { status: 204, headers }) : reply(429, 'rate_limited');
   } catch { return reply(503, 'storage_unavailable'); }

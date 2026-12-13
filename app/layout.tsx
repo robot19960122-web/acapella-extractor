@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { ProductionAnalytics } from "../components/ProductionAnalytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +15,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <>{children}<ProductionAnalytics /></>;
 }

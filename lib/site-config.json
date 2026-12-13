@@ -848,6 +848,7 @@
     }
   ],
   "footerNote": "Not affiliated with other vocal extraction services.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -855,7 +856,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-BD529PNTHY"
   },

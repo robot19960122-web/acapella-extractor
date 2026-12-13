@@ -854,5 +854,10 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-BD529PNTHY"
+  },
+  "googleSiteVerification": "2mEoXEQwo01MwVN5DK_O1XCVXFZDvJO73niYKSNkzVw"
 }

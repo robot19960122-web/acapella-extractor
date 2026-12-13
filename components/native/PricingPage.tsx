@@ -1,6 +1,7 @@
 import { Faq, PlanCard, Plans, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
+import { ResultActivity } from "./ResultActivity";
 
 export function PricingPage({ content, config, route }: NativeRouteProps) {
   const plans = content.sections.find(({ id }) => id === "plans");
@@ -21,16 +22,18 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
           <PlanCard name={items[3]?.title} price="$18" period="/ month" terms="Coming soon" features={["100 cloud songs a month.", items[4]?.body]} />
           <PlanCard name={items[5]?.title} price="$5" period="once" terms="Coming soon" features={["Lasts 7 days.", "10 cloud songs over 7 days."]} />
         </Plans>
+        <p>When paid plans launch, you can cancel a subscription anytime to stop renewal and keep access until the end of the paid period. The 7-Day Pass does not renew. If you haven’t used the allowance from a charge, you can request a full refund within 14 days. If a fault on our side prevents a paid feature from working, you can request a proportional refund. See the <a href="/refund/">refund policy</a> for details.</p>
+        <ResultActivity />
       </Section>}
       {comparison && <Section id={comparison.id} title={comparison.title} lead={comparison.body}>
-        {table && <table>
+        {table && <div className="ss-scroll" tabIndex={0} role="region" aria-label="Plan comparison"><table>
           {table.caption && <caption>{table.caption}</caption>}
-          <thead><tr>{table.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+          <thead><tr>{table.columns.map((column) => <th scope="col" key={column}>{column === "7-Day Pass" ? "7-Day Pass" : column}</th>)}</tr></thead>
           <tbody>{table.rows.map(({ cells: [label, ...cells] }) => <tr key={label}>
             <th scope="row">{label}</th>
             {cells.map((cell, index) => <td key={index}>{cell}</td>)}
           </tr>)}</tbody>
-        </table>}
+        </table></div>}
       </Section>}
       {billing && <Section id={billing.id} title={billing.title} lead={billing.body}>
         <Faq items={content.faq ?? []} />

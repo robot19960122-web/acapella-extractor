@@ -5,6 +5,7 @@ import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
 import * as pcm from "@/lib/audio-pcm";
 import { isolateSong, type VocalProgress } from "@/lib/vocal-job";
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type Result = { url: string; wave: string; duration: number; filename: string };
 
@@ -56,7 +57,10 @@ export function VocalTool({ t, maxBytes, maxSeconds }: { t: UiStrings; maxBytes:
     setError("");
     if (!/\.(wav|mp3)$/i.test(next.name) || !next.size) setError("unsupported_format");
     else if (next.size > maxBytes) setError("size_limit");
-    else setFile(next);
+    else {
+      setFile(next);
+      track("file_pick", { format: /\.wav$/i.test(next.name) ? "wav" : "mp3" });
+    }
   }
 
   async function run() {
@@ -64,6 +68,7 @@ export function VocalTool({ t, maxBytes, maxSeconds }: { t: UiStrings; maxBytes:
     if (!file) { input.current?.focus(); return; }
     const controller = new AbortController();
     job.current = controller;
+    track("tool_job", { operation: "isolate-vocals", lane: "device" });
     setError("");
     clearResult();
     try {
@@ -110,11 +115,11 @@ export function VocalTool({ t, maxBytes, maxSeconds }: { t: UiStrings; maxBytes:
         {result ? <div ref={output} className="ss-tool-part ss-stack vocal-result" data-tool-output data-stem-ready="true" data-state="result" id="stem">
           <div className="ss-repel"><h2 className="text-heading">{t.stem}</h2><span className="text-small">{clock(result.duration)}</span></div>
           <svg data-wave viewBox="0 0 720 64" role="img" aria-label={t.waveform}><path d={result.wave} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-          <audio ref={audio} src={result.url} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)} />
+          <audio ref={audio} src={result.url} preload="metadata" onPlaying={() => { if (!playing) track("preview_play"); setPlaying(true); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onTimeUpdate={(event) => setPosition(event.currentTarget.currentTime)} />
           <div className="vocal-seek"><label htmlFor="stem-seek">{t.seek}</label><input id="stem-seek" type="range" min="0" max={result.duration} step="0.01" value={position} onChange={(event) => { const time = Number(event.currentTarget.value); if (audio.current) audio.current.currentTime = time; setPosition(time); }} /><output htmlFor="stem-seek">{clock(position)}</output></div>
           <div className="ss-cluster">
             <button className="ss-secondary" type="button" aria-label={playing ? t.pauseStem : t.playStem} data-playing={playing || undefined} onClick={() => { const player = audio.current; if (!player) return; setPlayError(false); if (player.paused) void player.play().catch(() => setPlayError(true)); else player.pause(); }}>{playing ? t.pauseStem : t.playStem}</button>
-            <a className="vocal-export" href={result.url} download={result.filename}>{t.exportWav}</a>
+            <a className="vocal-export" href={result.url} download={result.filename} data-shipsite-export="wav">{t.exportWav}</a>
           </div>
           {playError ? <p role="alert" className="vocal-error">{t.playError}</p> : null}
         </div> : null}

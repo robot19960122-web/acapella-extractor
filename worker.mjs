@@ -157,12 +157,15 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { contact } from './backend/contact.mjs';
+import { events } from './backend/events.mjs';
 
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    if (new URL(request.url).pathname === '/api/_site/contact') return contact(request, env);
+    const pathname = new URL(request.url).pathname;
+    if (pathname === '/api/_site/events') return events(request, env);
+    if (pathname === '/api/_site/contact') return contact(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

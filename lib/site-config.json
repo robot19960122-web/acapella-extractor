@@ -859,7 +859,11 @@
   "analyticsTags": {
     "ga4": "G-BD529PNTHY",
     "clarity": "zsruh9u9v4",
-    "gtm": "GTM-TV4NQRCP"
+    "gtm": "GTM-TV4NQRCP",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "acapellaextractor.net"
+    }
   },
   "googleSiteVerification": "2mEoXEQwo01MwVN5DK_O1XCVXFZDvJO73niYKSNkzVw"
 }

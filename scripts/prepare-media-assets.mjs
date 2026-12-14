@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } from 'node:fs/promises';
+import { readFile, open, mkdir, readdir, lstat, realpath, rename, unlink } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import ts from 'typescript';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
+import { downloadVerified, withDownloadDeadline } from './stage-engine.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));
@@ -52,11 +53,18 @@ async function writeOwned(root, path, bytes) {
   const info = await lstat(path).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
   if (info && (!info.isFile() || info.isSymbolicLink())) throw Error('Media output must be a regular file');
   const temporary = `${path}.${randomUUID()}.tmp`;
-  await writeFile(temporary, bytes, { flag: 'wx' });
-  try { await rename(temporary, path); } finally { await unlink(temporary).catch(() => {}); }
+  const file = await open(temporary, 'wx');
+  try {
+    try { await file.writeFile(bytes); } finally { await file.close(); }
+    await rename(temporary, path);
+  } finally {
+    await unlink(temporary).catch(error => { if (error.code !== 'ENOENT') throw error; });
+  }
 }
 
-export async function verifiedResource(entry, cache, fetcher = fetch) {
+export async function verifiedResource(entry, cache, fetcher = fetch, budget) {
+  if (!budget) return withDownloadDeadline(scope => verifiedResource(entry, cache, fetcher, scope));
+  budget.remaining();
   const cached = join(cache, entry.sha256);
   const info = await lstat(cached).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
   if (info && (!info.isFile() || info.isSymbolicLink())) throw Error('Media cache must be a regular file');
@@ -64,24 +72,16 @@ export async function verifiedResource(entry, cache, fetcher = fetch) {
     const bytes = await readFile(cached);
     if (hash(bytes) === entry.sha256) return bytes;
   }
-  const response = await fetcher(entry.url, { signal: AbortSignal.timeout(60000), credentials: 'omit' });
-  if (!response.ok || !response.body) throw Error(`Media resource unavailable: ${entry.path}`);
-  const length = response.headers.get('content-length');
-  // fetch decompresses the body, while Content-Length can describe gzip/br bytes.
-  const encoded = response.headers.get('content-encoding');
-  if ((!encoded || encoded === 'identity') && length && Number(length) !== entry.bytes) { await response.body.cancel(); throw Error(`Media resource size mismatch: ${entry.path}`); }
-  const bytes = Buffer.alloc(entry.bytes); let offset = 0;
-  const reader = response.body.getReader();
   try {
-    while (true) {
-      const chunk = await reader.read(); if (chunk.done) break;
-      if (offset + chunk.value.length > bytes.length) throw Error(`Media resource too large: ${entry.path}`);
-      bytes.set(chunk.value, offset); offset += chunk.value.length;
-    }
-  } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
-  if (offset !== entry.bytes || hash(bytes) !== entry.sha256) throw Error(`Media resource integrity mismatch: ${entry.path}`);
-  await writeOwned(cache, cached, bytes);
-  return bytes;
+    const bytes = await downloadVerified(entry.url, {
+      budget, bytes: entry.bytes, sha256: entry.sha256, fetcher, credentials: 'omit',
+    });
+    budget.remaining();
+    await writeOwned(cache, cached, bytes);
+    return bytes;
+  } catch (error) {
+    throw new Error(`Could not prepare ${entry.path}: ${error.message}`, { cause: error });
+  }
 }
 
 export async function prepareMediaAssets(project = process.cwd(), fetcher = fetch) {
@@ -122,8 +122,14 @@ export async function prepareMediaAssets(project = process.cwd(), fetcher = fetc
     await writeOwned(root, join(output, path), bytes);
     written.push({ path, bytes: bytes.length, sha256: hash(bytes) });
   }
-  for (const entry of manifest.resources) {
-    let bytes = await verifiedResource(entry, cache, fetcher);
+  const resources = await withDownloadDeadline(async budget => {
+    const verified = [];
+    for (const entry of manifest.resources) {
+      verified.push({ entry, bytes: await verifiedResource(entry, cache, fetcher, budget) });
+    }
+    return verified;
+  });
+  for (let { entry, bytes } of resources) {
     if (entry.transform === 'browser-imports') {
       let source = bytes.toString('utf8');
       for (const [from, to] of [['onnxruntime-web/webgpu', './ort.webgpu.mjs'], ['onnxruntime-common', './common/index.js']]) {

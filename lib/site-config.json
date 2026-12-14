@@ -857,7 +857,9 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-BD529PNTHY"
+    "ga4": "G-BD529PNTHY",
+    "clarity": "zsruh9u9v4",
+    "gtm": "GTM-TV4NQRCP"
   },
   "googleSiteVerification": "2mEoXEQwo01MwVN5DK_O1XCVXFZDvJO73niYKSNkzVw"
 }

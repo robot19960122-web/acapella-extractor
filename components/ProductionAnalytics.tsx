@@ -34,9 +34,9 @@ export function ProductionAnalytics() {
     };
 
     if (tags.ga4) {
-      const dataLayer = (browser.dataLayer ||= []);
+      browser.dataLayer ||= [];
       const gtag: NonNullable<typeof browser.gtag> = (browser.gtag = function () {
-        dataLayer.push(arguments);
+        browser.dataLayer!.push(arguments);
       });
       gtag("js", new Date());
       gtag("config", tags.ga4);

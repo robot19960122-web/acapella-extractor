@@ -1,26 +1,159 @@
 // Build-only artifact origin. The browser loads all assets from this site's own origin.
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
 
-const output = new URL('../dist/engine/htdemucs/', import.meta.url);
-const origin = 'https://pub-d3e325056d99436a8616dd3a3260317b.r2.dev/htdemucs-v1/';
-const assets = JSON.parse(await readFile(new URL('./engine-assets.json', import.meta.url), 'utf8'));
-await mkdir(output, { recursive: true });
-await Promise.all(Object.entries(assets).map(async ([file, digest]) => {
+const engineOutput = fileURLToPath(new URL('../dist/engine/htdemucs/', import.meta.url));
+const engineOrigin = 'https://pub-d3e325056d99436a8616dd3a3260317b.r2.dev/htdemucs-v1/';
+const transientCodes = new Set([
+  'EAI_AGAIN', 'ECONNABORTED', 'ECONNREFUSED', 'ECONNRESET', 'EHOSTUNREACH',
+  'ENETUNREACH', 'EPIPE', 'ETIMEDOUT', 'UND_ERR_SOCKET', 'UND_ERR_CONNECT_TIMEOUT',
+  'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_RES_CONTENT_LENGTH_MISMATCH',
+]);
+
+export async function withDownloadDeadline(run, timeoutMs = 5 * 60_000) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const cancel = reason => controller.abort(reason);
+  const expired = new Error('Model download stage deadline exceeded');
+  const deadline = performance.now() + timeoutMs;
+  const timer = setTimeout(() => cancel(expired), timeoutMs);
+  function remaining() {
+    const ms = deadline - performance.now();
+    if (ms <= 0) cancel(expired);
+    signal.throwIfAborted();
+    return Math.ceil(ms);
+  }
+  try {
+    const result = await run({ signal, remaining, cancel });
+    remaining();
+    return result;
+  } finally {
+    clearTimeout(timer);
+    cancel();
+  }
+}
+
+export async function downloadVerified(url, {
+  budget, sha256, bytes, maxBytes = bytes, fetcher = fetch, credentials,
+  stallMs = 45_000, backoffMs = 800,
+}) {
   for (let attempt = 1; ; attempt++) {
-    try {
-      const response = await fetch(new URL(file, origin), { signal: AbortSignal.timeout(90_000) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const buffer = Buffer.from(await response.arrayBuffer());
-      if (buffer.length > 25_000_000 || createHash('sha256').update(buffer).digest('hex') !== digest) {
-        throw new Error('Size or SHA-256 check failed');
+    budget.remaining();
+    const idle = new AbortController();
+    const stalled = new Error('Model download stalled without progress');
+    const signal = AbortSignal.any([budget.signal, idle.signal]);
+    let timer, reader, retryable = false;
+    function progress() {
+      clearTimeout(timer);
+      timer = setTimeout(() => idle.abort(stalled), stallMs);
+    }
+    async function receive(operation) {
+      try {
+        return await operation();
+      } catch (error) {
+        const code = error.cause?.code ?? error.code;
+        retryable = transientCodes.has(code) || (error instanceof TypeError && !code);
+        throw error;
       }
-      await writeFile(new URL(file, output), buffer);
-      break;
+    }
+    try {
+      progress(); // Bound the wait for headers as well as gaps between body chunks.
+      const response = await receive(() => fetcher(url, { signal, credentials }));
+      budget.remaining();
+      signal.throwIfAborted();
+      if (!response.ok) {
+        retryable = response.status === 408 || response.status === 429 || response.status >= 500;
+        throw Error(`HTTP ${response.status}`);
+      }
+      if (!response.body) throw Error('Missing response body');
+      const length = response.headers.get('content-length');
+      const encoded = response.headers.get('content-encoding');
+      // fetch may decode a body whose Content-Length describes compressed bytes.
+      if (bytes !== undefined && (!encoded || encoded === 'identity') && length !== null && Number(length) !== bytes) {
+        throw Error('Size check failed');
+      }
+      progress();
+      reader = response.body.getReader();
+      const chunks = [];
+      const digest = createHash('sha256');
+      let size = 0;
+      while (true) {
+        budget.remaining();
+        signal.throwIfAborted();
+        const chunk = await receive(() => reader.read());
+        budget.remaining();
+        signal.throwIfAborted();
+        if (chunk.done) break;
+        if (!chunk.value.length) continue;
+        progress();
+        size += chunk.value.length;
+        if (size > maxBytes) throw Error('Size check failed');
+        digest.update(chunk.value);
+        chunks.push(chunk.value);
+      }
+      if ((bytes !== undefined && size !== bytes) || digest.digest('hex') !== sha256) {
+        throw Error('Size or SHA-256 check failed');
+      }
+      return Buffer.concat(chunks, size);
     } catch (error) {
-      if (attempt === 3) throw new Error(`Could not stage ${file}`, { cause: error });
-      await new Promise(resolve => setTimeout(resolve, 800 * attempt));
+      budget.remaining();
+      if (attempt === 3 || (!retryable && !idle.signal.aborted)) {
+        throw idle.signal.aborted ? stalled : error;
+      }
+    } finally {
+      clearTimeout(timer);
+      idle.abort(); // Cancel any unread body before backing off or leaving the attempt.
+      reader?.releaseLock();
+    }
+    const delay = Math.min(backoffMs * 2 ** (attempt - 1), 4_000, budget.remaining());
+    try {
+      await sleep(delay, undefined, { signal: budget.signal });
+    } catch (error) {
+      budget.signal.throwIfAborted();
+      throw error;
     }
   }
-}));
-console.log(`Verified and staged ${Object.keys(assets).length} Demucs assets.`);
+}
+
+export async function stageEngine({
+  output = engineOutput, origin = engineOrigin, assets, timeoutMs, stallMs, backoffMs, fetcher,
+} = {}) {
+  assets ??= JSON.parse(await readFile(new URL('./engine-assets.json', import.meta.url), 'utf8'));
+  const entries = Object.entries(assets);
+  await mkdir(output, { recursive: true });
+  const staging = await mkdtemp(join(output, '.stage-'));
+  try {
+    await withDownloadDeadline(async budget => {
+      const jobs = entries.map(async ([file, sha256]) => {
+        try {
+          const buffer = await downloadVerified(new URL(file, origin), {
+            budget, sha256, maxBytes: 25_000_000, stallMs, backoffMs, fetcher,
+          });
+          budget.remaining();
+          await writeFile(join(staging, file), buffer, { flag: 'wx' });
+        } catch (error) {
+          throw new Error(`Could not stage ${file}: ${error.message}`, { cause: error });
+        }
+      });
+      try {
+        await Promise.all(jobs);
+      } catch (error) {
+        budget.cancel(error);
+        await Promise.allSettled(jobs); // Let in-flight writes finish before removing staging files.
+        throw error;
+      }
+    }, timeoutMs);
+    for (const [file] of entries) await rename(join(staging, file), join(output, file));
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+  return entries.length;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const count = await stageEngine();
+  console.log(`Verified and staged ${count} Demucs assets.`);
+}

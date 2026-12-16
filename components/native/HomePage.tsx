@@ -19,7 +19,12 @@ export function HomePage({ content, config }: NativeRouteProps) {
     <SiteHeader config={config} path="/" />
     <main id="main-content">
       <HeroTool title={content.h1} intro={content.heroText} id="isolate-vocals" className="vocal-hero">
-        <VocalTool t={t} maxBytes={80_000_000} maxSeconds={300} />
+        <VocalTool
+          t={t}
+          maxBytes={80_000_000}
+          maxSeconds={300}
+          firstUseNotice="On first use, you need an internet connection to download the separation model, not to upload your song."
+        />
       </HeroTool>
       {content.sections?.map((section) => <Section key={section.id} id={section.id} title={section.title} className="site-reading">
         {section === closing && content.faq?.length ? <div className="site-faq">

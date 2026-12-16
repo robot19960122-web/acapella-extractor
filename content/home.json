@@ -21,7 +21,7 @@
         },
         {
           "title": "Watch the current stage",
-          "body": "The first run needs a model download, so start with a stable connection. Follow the progress on the page; wait time depends on your device and the song. See [the browser processing documentation](https://github.com/sevagh/demucs.cpp/tree/main/src_wasm) (read December 11, 2026)."
+          "body": "Follow the progress on the page; wait time depends on your device and the song. See [the browser processing documentation](https://github.com/sevagh/demucs.cpp/tree/main/src_wasm) (read December 11, 2026)."
         },
         {
           "title": "Listen and save",

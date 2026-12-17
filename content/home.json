@@ -32,7 +32,7 @@
     {
       "id": "audio-example",
       "title": "What to listen for",
-      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result.",
+      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result. The tool extracts one vocal track from the mix, so lead and backing vocals can’t be exported separately by singer.",
       "steps": [
         {
           "title": "Start with a quiet gap",

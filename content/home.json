@@ -47,7 +47,7 @@
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "Use an MP3 or PCM WAV audio file. The export is PCM WAV. A streaming link won't work, and renaming a file doesn't change its encoding.",
+      "body": "Yes. With this acapella extractor, MP3 is an input format: you can isolate the vocals in your browser and export them as 16-bit stereo PCM WAV (44.1 kHz). You can also start with a PCM WAV file. A streaming link won't work, and renaming a file doesn't change its encoding.\n\nMP3 uses lossy compression to shrink the file by discarding some audio information. PCM WAV stores audio samples without compression, so the vocal-only WAV can be larger than the original MP3 even after the backing track is removed. Exporting to WAV won't restore any audio detail lost when the MP3 was encoded.\n\nTo try it, [return to the song picker at the top of this page](#isolate-vocals) and choose an MP3 from your device.",
       "items": [
         {
           "title": "If the browser can't read it",

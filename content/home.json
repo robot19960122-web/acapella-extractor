@@ -51,7 +51,7 @@
       "items": [
         {
           "title": "If the browser can't read it",
-          "body": "Check that the original plays all the way through. If it doesn't, replace the source copy. If it plays but won't open here, export it again or [ask for help](/contact/)."
+          "body": "Check that the original plays all the way through. If it doesn't, replace the source copy. If your file plays but the tool can’t import it, export it as PCM WAV or MP3 in an audio editor, then return to the tool on this page and select the newly exported file from your device to isolate the vocals. You can also [ask for help](/contact/)."
         },
         {
           "title": "Paid cloud processing",

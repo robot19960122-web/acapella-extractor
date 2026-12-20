@@ -1,0 +1,141 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { stageEngine } from '../stage-engine.mjs';
+
+const weight = Buffer.from('0123456789');
+const second = Buffer.from('other pinned file');
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const files = { 'weights-0.bin': weight, 'weights-1.bin': second };
+const origin = 'https://models.invalid/';
+
+async function fixture(t, options = {}) {
+  const root = await mkdtemp(join(tmpdir(), 'pinned-model-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const output = join(root, 'dist', 'engine', 'htdemucs');
+  const cache = join(root, '.cache', 'shipsite-media');
+  await mkdir(cache, { recursive: true });
+  const entries = options.files ?? files;
+  const assets = Object.fromEntries(Object.entries(entries).map(([path, bytes]) => [path, sha256(bytes)]));
+  return {
+    root, output, cache,
+    stage: (fetcher, extra) => stageEngine({ output, cache, stagingRoot: root, assets, origin, fetcher, backoffMs: 0, ...extra }),
+    seed: (path, bytes) => writeFile(join(cache, assets[path]), bytes),
+  };
+}
+
+const onlyWeight = { files: { 'weights-0.bin': weight } };
+const networkForbidden = () => assert.fail('verified cache must not access the network');
+const bodyFor = (buffer, start, end = buffer.length - 1, total = buffer.length) => new Response(buffer.subarray(start, end + 1), {
+  status: 206, headers: { 'content-range': `bytes ${start}-${end}/${total}` },
+});
+
+async function assertNotPublishable({ root, output, cache }) {
+  await assert.rejects(access(output), { code: 'ENOENT' });
+  assert.equal((await readdir(root)).some(name => name.startsWith('.stage-engine-')), false);
+  assert.equal((await readdir(cache)).some(name => name.endsWith('.tmp')), false);
+}
+
+test('a complete validated cache stages with network forbidden, even over old output', async t => {
+  const f = await fixture(t);
+  for (const [path, bytes] of Object.entries(files)) await f.seed(path, bytes);
+  await mkdir(f.output, { recursive: true });
+  await writeFile(join(f.output, 'obsolete.bin'), weight);
+  assert.equal(await f.stage(networkForbidden), 2);
+  assert.deepEqual((await readdir(f.output)).sort(), Object.keys(files));
+  for (const [path, bytes] of Object.entries(files)) assert.deepEqual(await readFile(join(f.output, path)), bytes);
+});
+
+for (const [state, invalid] of [['missing', null], ['truncated', weight.subarray(0, 3)], ['same-size corrupt', Buffer.alloc(weight.length)]]) {
+  test(`${state} cache fetches only the invalid entry and repairs the cache`, async t => {
+    const f = await fixture(t);
+    if (invalid) await f.seed('weights-0.bin', invalid);
+    await f.seed('weights-1.bin', second);
+    const calls = [];
+    await f.stage((url, { headers }) => {
+      calls.push([url.pathname, headers.range]);
+      return new Response(weight);
+    });
+    assert.deepEqual(calls, [['/weights-0.bin', undefined]]);
+    assert.deepEqual(await readFile(join(f.output, 'weights-0.bin')), weight);
+    await f.stage(networkForbidden);
+  });
+}
+
+test('short initial body resumes only the missing suffix and commits after SHA-256 verification', async t => {
+  const f = await fixture(t, onlyWeight);
+  const requests = [];
+  await f.stage((_url, { headers }) => {
+    requests.push(headers.range);
+    if (!headers.range) return new Response(weight.subarray(0, 4), { headers: { 'content-length': String(weight.length) } });
+    assert.match(headers.range, /^bytes=4-/);
+    return bodyFor(weight, 4);
+  });
+  assert.deepEqual(requests, [undefined, 'bytes=4-9']);
+  assert.deepEqual(await readFile(join(f.output, 'weights-0.bin')), weight);
+  await f.stage(networkForbidden);
+});
+
+test('source failure before any bytes switches to bounded range requests', async t => {
+  const large = Buffer.alloc(4 * 1024 * 1024 + 19, 0x63);
+  const f = await fixture(t, { files: { 'weights-0.bin': large } });
+  const requests = [];
+  await f.stage((_url, { headers }) => {
+    requests.push(headers.range);
+    if (!headers.range) return new Response(null, { status: 503 });
+    const [, first, last] = /^bytes=(\d+)-(\d+)$/.exec(headers.range);
+    return bodyFor(large, Number(first), Math.min(Number(last), large.length - 1));
+  });
+  assert.equal(requests.length, 3);
+  assert.equal(requests[1], 'bytes=0-4194303');
+  assert.equal(requests[2], `bytes=4194304-${large.length - 1}`);
+  assert.deepEqual(await readFile(join(f.output, 'weights-0.bin')), large);
+});
+
+test('recovery exhaustion invalidates complete old output and leaves no partial publication', async t => {
+  const f = await fixture(t);
+  await mkdir(f.output, { recursive: true });
+  for (const [path, bytes] of Object.entries(files)) await writeFile(join(f.output, path), bytes);
+  const requests = [];
+  await assert.rejects(f.stage((url, { headers }) => {
+    if (url.pathname === '/weights-1.bin') return new Response(second);
+    requests.push(headers.range);
+    return new Response(null, { status: 503 });
+  }), /recovery-exhausted/);
+  assert.equal(requests.length, 4);
+  assert.equal(requests[0], undefined);
+  assert.equal(new Set(requests).size, requests.length);
+  await assertNotPublishable(f);
+  await assert.rejects(access(join(f.cache, sha256(weight))), { code: 'ENOENT' });
+});
+
+for (const [state, response, reason] of [
+  ['ignored range', () => new Response(weight), /range-not-honored/],
+  ['wrong range offset', () => bodyFor(weight, 3), /invalid-content-range/],
+  ['correct range with wrong bytes', () => bodyFor(Buffer.alloc(weight.length), 4), /sha256-mismatch/],
+]) {
+  test(`${state} cannot commit a partial or corrupt model`, async t => {
+    const f = await fixture(t, onlyWeight);
+    await assert.rejects(f.stage((_url, { headers }) => headers.range ? response() : new Response(weight.subarray(0, 4), {
+      headers: { 'content-length': String(weight.length) },
+    })), reason);
+    await assertNotPublishable(f);
+    assert.deepEqual(await readdir(f.cache), []);
+  });
+}
+
+test('the shared deadline also bounds a recovery request that never returns headers', async t => {
+  const f = await fixture(t, onlyWeight);
+  const requests = [];
+  await assert.rejects(f.stage((_url, { headers, signal }) => {
+    requests.push({ range: headers.range, signal });
+    return headers.range ? new Promise(() => {}) : new Response(null, { status: 503 });
+  }, { timeoutMs: 150, stallMs: 60_000 }), /deadline exceeded/);
+  assert.equal(requests.length, 2);
+  assert.match(requests[1].range, /^bytes=0-/);
+  assert.equal(requests[1].signal.aborted, true);
+  await assertNotPublishable(f);
+});

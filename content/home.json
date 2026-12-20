@@ -32,7 +32,7 @@
     {
       "id": "audio-example",
       "title": "What to listen for",
-      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result. If you only need one line or a chorus, trim the clip in a separate audio editor and save it as a supported audio file. Return to the homepage and use “Choose song” to select that file, then isolate the vocals on your device, preview them, and export them.",
+      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result. If you only need one line or a chorus, trim the clip in a separate audio editor and save it as a supported audio file. Return to the homepage and use “Choose song” to select that file, then isolate the vocals on your device, preview them, and export them. The tool extracts one vocal track from the mix, so lead and backing vocals can’t be exported separately by singer.",
       "steps": [
         {
           "title": "Start with a quiet gap",

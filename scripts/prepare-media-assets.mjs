@@ -1,11 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile, open, mkdir, readdir, lstat, realpath, rename, unlink } from 'node:fs/promises';
+import { readFile, open, mkdir, readdir, lstat, realpath, rename, rm, unlink } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import ts from 'typescript';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
-import { downloadVerified, withDownloadDeadline } from './stage-engine.mjs';
+import { verifiedCachedFile, withDownloadDeadline } from './stage-engine.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));
@@ -63,22 +63,8 @@ async function writeOwned(root, path, bytes) {
 }
 
 export async function verifiedResource(entry, cache, fetcher = fetch, budget) {
-  if (!budget) return withDownloadDeadline(scope => verifiedResource(entry, cache, fetcher, scope));
-  budget.remaining();
-  const cached = join(cache, entry.sha256);
-  const info = await lstat(cached).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
-  if (info && (!info.isFile() || info.isSymbolicLink())) throw Error('Media cache must be a regular file');
-  if (info && info.size === entry.bytes) {
-    const bytes = await readFile(cached);
-    if (hash(bytes) === entry.sha256) return bytes;
-  }
   try {
-    const bytes = await downloadVerified(entry.url, {
-      budget, bytes: entry.bytes, sha256: entry.sha256, fetcher, credentials: 'omit',
-    });
-    budget.remaining();
-    await writeOwned(cache, cached, bytes);
-    return bytes;
+    return await verifiedCachedFile(entry, { cache, fetcher, budget });
   } catch (error) {
     throw new Error(`Could not prepare ${entry.path}: ${error.message}`, { cause: error });
   }
@@ -87,30 +73,18 @@ export async function verifiedResource(entry, cache, fetcher = fetch, budget) {
 export async function prepareMediaAssets(project = process.cwd(), fetcher = fetch) {
   const root = await realpath(project);
   const selected = (await Promise.all(['app', 'components', 'lib'].map(name => used(join(root, name), root)))).some(Boolean);
-  if (!selected) return { prepared: false, reason: 'No media-transcription imports' };
   const output = join(root, 'public', '__shipsite', 'media');
   const cache = join(root, '.cache', 'shipsite-media');
-  await ownedDirectory(root, output); await ownedDirectory(root, cache);
-  const ready = join(output, 'ready.json');
-  const readyInfo = await lstat(ready).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
-  if (readyInfo?.isSymbolicLink()) throw Error('Media readiness file must not be a symlink');
-  if (readyInfo) {
-    const previous = JSON.parse(await readFile(ready, 'utf8'));
-    // Remove only receipt-listed files inside the reserved runtime directory.
-    // This also prevents old uncompressed models from inflating later bundles.
-    const previousFiles = previous.resources ?? [];
-    if (!Array.isArray(previousFiles)) throw Error('Invalid media readiness receipt');
-    for (const entry of previousFiles) {
-      if (typeof entry?.path !== 'string' || !/^[a-zA-Z0-9_./-]+$/.test(entry.path) || entry.path.split('/').some(part => !part || part === '.' || part === '..') || entry.path === 'ready.json') throw Error('Invalid previous media asset path');
-      const target = resolve(output, entry.path);
-      if (!target.startsWith(output + sep)) throw Error('Previous media asset outside runtime');
-      await ownedDirectory(root, dirname(target));
-      const info = await lstat(target).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
-      if (info && (!info.isFile() || info.isSymbolicLink())) throw Error('Previous media asset must be a regular file');
-    }
-    await unlink(ready);
-    for (const entry of previousFiles) await unlink(resolve(output, entry.path)).catch(error => { if (error.code !== 'ENOENT') throw error; });
+  const previous = await lstat(output).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
+  if (previous) {
+    // This reserved subtree contains generated files only. Never trust an old
+    // receipt to say which leftovers are safe, including after an interrupted run.
+    await ownedDirectory(root, dirname(output));
+    await rm(output, { recursive: true, force: true });
   }
+  if (!selected) return { prepared: false, reason: 'No media-transcription imports' };
+  await ownedDirectory(root, cache);
+  const ready = join(output, 'ready.json');
   const written = [], compressedAssets = [];
   async function writeAsset(path, bytes, compress = false) {
     if (bytes.length > 25 * 1024 * 1024) throw Error('Media static asset exceeds deployment limit');
@@ -122,12 +96,19 @@ export async function prepareMediaAssets(project = process.cwd(), fetcher = fetc
     await writeOwned(root, join(output, path), bytes);
     written.push({ path, bytes: bytes.length, sha256: hash(bytes) });
   }
+  const start = performance.now();
+  let verifiedAll = false;
   const resources = await withDownloadDeadline(async budget => {
     const verified = [];
     for (const entry of manifest.resources) {
       verified.push({ entry, bytes: await verifiedResource(entry, cache, fetcher, budget) });
     }
     return verified;
+  }).then(result => {
+    verifiedAll = true;
+    return result;
+  }).finally(() => {
+    console.log(`[model] ${JSON.stringify({ event: 'media-prepare', elapsedMs: Math.round(performance.now() - start), reason: verifiedAll ? 'all-resources-verified' : 'failed' })}`);
   });
   for (let { entry, bytes } of resources) {
     if (entry.transform === 'browser-imports') {

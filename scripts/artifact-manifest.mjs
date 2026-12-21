@@ -2,7 +2,10 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { extname, relative, resolve, sep } from "node:path";
+import engineAssets from "./engine-assets.json" with { type: "json" };
+import { ENGINE_MAX_BYTES } from "./stage-engine.mjs";
 
+const ENGINE_PREFIX = "engine/htdemucs/";
 const CONTRACT = "shipsite.canonical-file-manifest.v1";
 const TYPES = new Map([
   [".css", "text/css"], [".html", "text/html"], [".ico", "image/x-icon"],
@@ -19,6 +22,8 @@ async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   for (const entry of entries) {
     const path = resolve(directory, entry.name);
+    const normalized = relative(root, path).split(sep).join("/");
+    if (normalized.startsWith(ENGINE_PREFIX) && !entry.isFile()) throw new Error(`invalid_engine_asset:${normalized}`);
     if (entry.isDirectory()) await walk(path);
     else if (entry.isFile()) paths.push(path);
   }
@@ -26,17 +31,26 @@ async function walk(directory) {
 await walk(root);
 paths.sort((left, right) => left.localeCompare(right, "en"));
 const files = [];
+const pendingEngine = new Map(Object.entries(engineAssets).map(([name, sha256]) => [ENGINE_PREFIX + name, sha256]));
 for (const path of paths) {
   const body = await readFile(path);
   const normalized = relative(root, path).split(sep).join("/");
   if (!normalized || normalized.startsWith("../") || normalized.includes("/../")) throw new Error(`invalid_manifest_path:${normalized}`);
+  const sha256 = createHash("sha256").update(body).digest("hex");
+  if (normalized.startsWith(ENGINE_PREFIX)) {
+    if (pendingEngine.get(normalized) !== sha256 || !body.byteLength || body.byteLength > ENGINE_MAX_BYTES) {
+      throw new Error(`invalid_engine_asset:${normalized}`);
+    }
+    pendingEngine.delete(normalized);
+  }
   files.push({
     path: normalized,
     contentType: TYPES.get(extname(normalized).toLowerCase()) ?? "application/octet-stream",
     bytes: body.byteLength,
-    sha256: createHash("sha256").update(body).digest("hex"),
+    sha256,
   });
 }
+if (pendingEngine.size) throw new Error(`missing_engine_assets:${[...pendingEngine.keys()].join(",")}`);
 const canonical = JSON.stringify({ contract: CONTRACT, files });
 if (output) await writeFile(output, canonical);
 process.stdout.write(`${createHash("sha256").update(canonical).digest("hex")}\n`);

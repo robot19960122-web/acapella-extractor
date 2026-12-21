@@ -13,7 +13,7 @@ function clock(seconds: number) {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
-export function VocalTool({ t, maxBytes, maxSeconds }: { t: UiStrings; maxBytes: number; maxSeconds: number }) {
+export function VocalTool({ t, maxBytes, maxSeconds, firstUseNotice }: { t: UiStrings; maxBytes: number; maxSeconds: number; firstUseNotice?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const output = useRef<HTMLDivElement>(null);
@@ -100,6 +100,7 @@ export function VocalTool({ t, maxBytes, maxSeconds }: { t: UiStrings; maxBytes:
               {error ? <p id="song-error" className="vocal-error" role="alert">{errorText}</p> : null}
             </Dropzone>
           </div>
+          {firstUseNotice ? <p>{t.privacyHint} {firstUseNotice}</p> : null}
           <PrimaryAction id="start" data-tool-primary aria-disabled={!file || busy} aria-busy={busy} onClick={() => void run()}>{busy ? stage : file ? t.isolate : t.chooseFirst}</PrimaryAction>
           {progress ? <div className="vocal-progress ss-stack">
             <div className="ss-repel"><strong role="status">{stage}</strong><span>{Math.round(fraction * 100)}%</span></div>

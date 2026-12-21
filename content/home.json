@@ -21,7 +21,7 @@
         },
         {
           "title": "Watch the current stage",
-          "body": "The first run needs a model download, so start with a stable connection. Follow the progress on the page; wait time depends on your device and the song. See [the browser processing documentation](https://github.com/sevagh/demucs.cpp/tree/main/src_wasm) (read December 11, 2026)."
+          "body": "Follow the progress on the page; wait time depends on your device and the song. See [the browser processing documentation](https://github.com/sevagh/demucs.cpp/tree/main/src_wasm) (read December 11, 2026)."
         },
         {
           "title": "Listen and save",
@@ -32,7 +32,7 @@
     {
       "id": "audio-example",
       "title": "What to listen for",
-      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result.",
+      "body": "Try a song you know well. Compare the same short phrase in the original recording and your result. If you only need one line or a chorus, trim the clip in a separate audio editor and save it as a supported audio file. Return to the homepage and use “Choose song” to select that file, then isolate the vocals on your device, preview them, and export them. The tool extracts one vocal track from the mix, so lead and backing vocals can’t be exported separately by singer.",
       "steps": [
         {
           "title": "Start with a quiet gap",
@@ -47,7 +47,7 @@
     {
       "id": "formats-and-limits",
       "title": "Formats and limits",
-      "body": "Use an MP3 or PCM WAV audio file. The export is PCM WAV. A streaming link won't work, and renaming a file doesn't change its encoding.",
+      "body": "Yes. With this acapella extractor, MP3 is an input format: you can isolate the vocals in your browser and export them as 16-bit stereo PCM WAV (44.1 kHz). You can also start with a PCM WAV file. A streaming link won't work, and renaming a file doesn't change its encoding.\n\nMP3 uses lossy compression to shrink the file by discarding some audio information. PCM WAV stores audio samples without compression, so the vocal-only WAV can be larger than the original MP3 even after the backing track is removed. Exporting to WAV won't restore any audio detail lost when the MP3 was encoded.\n\nTo try it, [return to the song picker at the top of this page](#isolate-vocals) and choose an MP3 from your device.",
       "items": [
         {
           "title": "If the browser can't read it",

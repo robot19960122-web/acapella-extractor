@@ -55,6 +55,23 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://static.cloudflareinsights.com",
 ]);
 
+// Keep these additions separate from the shared host list so preview policy
+// and the QA gate's exact script URL prefixes are unchanged.
+const plausibleReportingOrigin = "https://plausible.shipsolo.io";
+export const PRODUCTION_ANALYTICS_CSP_HOSTS = Object.freeze({
+  "script-src": Object.freeze([plausibleReportingOrigin]),
+  // The Worker already permits the Google and Clarity collection hosts here.
+  "connect-src": Object.freeze([plausibleReportingOrigin]),
+  // GA4 and GTM can send measurement requests as image pixels.
+  "img-src": Object.freeze([
+    "https://www.googletagmanager.com",
+    "https://*.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+  ]),
+});
+
 /**
  * The script-src host allowlist for one generated site: the origins of every
  * sanctioned URL prefix, the wide analytics/ads family, plus the origin of

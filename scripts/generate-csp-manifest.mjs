@@ -112,7 +112,7 @@ async function main() {
   // allowlist here is the same one the engine QA gate sanctions. Dynamic
   // import keeps the pure functions above importable from the source repo,
   // where the sibling copy does not exist.
-  const { cspScriptSrcHosts } = await import(new URL("./csp-script-hosts.mjs", import.meta.url));
+  const { cspScriptSrcHosts, PRODUCTION_ANALYTICS_CSP_HOSTS } = await import(new URL("./csp-script-hosts.mjs", import.meta.url));
   let siteConfig = null;
   try {
     siteConfig = JSON.parse(await readFile(join("lib", "site-config.json"), "utf8"));
@@ -120,6 +120,7 @@ async function main() {
     // No readable site config: the static allowlist still applies.
   }
   const manifest = await buildCspManifest(distRoot, siteConfig, cspScriptSrcHosts);
+  manifest.productionAnalyticsHosts = PRODUCTION_ANALYTICS_CSP_HOSTS;
   const outFile = join(distRoot, ...CSP_MANIFEST_DIST_PATH.split("/"));
   await mkdir(join(distRoot, "__shipsite"), { recursive: true });
   await writeFile(outFile, `${JSON.stringify(manifest, null, 2)}\n`);

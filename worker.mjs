@@ -45,12 +45,23 @@ const MEASUREMENT_CONNECT_HOSTS = [
   "https://cloudflareinsights.com",
 ];
 
-/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
-export function withMeasurementHosts(policy, extraHosts = []) {
+/** Extend restricted measurement directives, leaving unrestricted resource types alone. */
+export function withMeasurementHosts(policy, extraHosts = [], productionHosts = null) {
   const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
   const named = (name) => parts.findIndex((part) => part.split(/\s+/)[0].toLowerCase() === name);
   const fallback = named("default-src");
-  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS]]) {
+  const allowedHosts = (hosts) => Array.isArray(hosts)
+    ? hosts.filter((host) => typeof host === "string" && /^https:\/\/[a-z0-9*.-]+$/i.test(host))
+    : [];
+  const sharedExtra = allowedHosts(extraHosts);
+  const directives = [
+    ["connect-src", [...MEASUREMENT_CONNECT_HOSTS, ...sharedExtra]],
+    ["script-src", [...MEASUREMENT_SCRIPT_HOSTS, ...sharedExtra]],
+  ];
+  const pixelHosts = allowedHosts(productionHosts?.["img-src"]);
+  if (pixelHosts.length) directives.push(["img-src", []]);
+  for (const [directive, sharedHosts] of directives) {
+    const hosts = [...sharedHosts, ...allowedHosts(productionHosts?.[directive])];
     let at = named(directive);
     if (at < 0) {
       if (fallback < 0) continue;
@@ -60,7 +71,7 @@ export function withMeasurementHosts(policy, extraHosts = []) {
     const [name, ...sources] = parts[at].split(/\s+/);
     const kept = sources.filter((source) => source.toLowerCase() !== "'none'");
     const have = new Set(kept.map((source) => source.toLowerCase()));
-    const added = [...hosts, ...extraHosts.filter((host) => /^https:\/\/[a-z0-9*.-]+$/i.test(String(host)))].filter((host) => !have.has(host.toLowerCase()) && have.add(host.toLowerCase()));
+    const added = hosts.filter((host) => !have.has(host.toLowerCase()) && have.add(host.toLowerCase()));
     if (!added.length && kept.length === sources.length) continue;
     parts[at] = [name, ...(kept.length || added.length ? [...kept, ...added] : ["'none'"])].join(" ");
   }
@@ -203,9 +214,16 @@ export default {
       }
     }
     const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    const productionHtmlHost = env.SHIPSITE_ENVIRONMENT === "production" && new URL(request.url).hostname === "acapellaextractor.net";
+    const hasMeasurementDirective = /(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy)
+      || (productionHtmlHost && /(^|;)\s*img-src\s/i.test(policy));
+    if (hasMeasurementDirective && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
       const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+      headers.set("Content-Security-Policy", withMeasurementHosts(
+        policy,
+        manifest?.hosts,
+        productionHtmlHost ? manifest?.productionAnalyticsHosts : null,
+      ));
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });

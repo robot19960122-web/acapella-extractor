@@ -238,6 +238,20 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/ai-vocal-isolator-youtube/",
+      "contentKey": "ai-vocal-isolator-youtube",
+      "title": "AI Vocal Isolator for YouTube Videos You Own",
+      "description": "Start with your own local video, export its audio as a PCM WAV, then isolate and save the singing with Acapella Extractor. YouTube links are not accepted.",
+      "index": true,
+      "canonical": "/ai-vocal-isolator-youtube/",
+      "navLabel": "Vocal Isolation Guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "lastModified": "2026-12-23"
     }
   ],
   "nav": [

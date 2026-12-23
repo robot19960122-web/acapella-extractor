@@ -27,5 +27,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": PolicyPage,
   "/cookies/": PolicyPage,
   "/refund/": PolicyPage,
+  "/ai-vocal-isolator-youtube/": AboutPage,
 };
 

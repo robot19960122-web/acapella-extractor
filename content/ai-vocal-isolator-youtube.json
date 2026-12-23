@@ -1,0 +1,55 @@
+{
+  "strategyId": "strat-2026-12-23-c66c53ac",
+  "title": "AI Vocal Isolator for YouTube Videos You Own",
+  "description": "Start with your own local video, export its audio as a PCM WAV, then isolate and save the singing with Acapella Extractor. YouTube links are not accepted.",
+  "h1": "How to isolate vocals from your own YouTube video",
+  "heroText": "If you’re looking for an AI vocal isolator for YouTube, start with the original video file you recorded and saved on your device. Acapella Extractor accepts audio files, not YouTube links or video files.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "export-audio",
+      "title": "Export the audio from a short video you recorded",
+      "body": "Exporting the audio keeps the singing and any accompaniment together. You’ll separate the vocals in the next section.",
+      "items": [
+        {
+          "title": "1. Record a short clip",
+          "body": "Sing a line for about 10 seconds while playing a few chords on your own instrument. Save your original recording as my-song.mp4 in a folder on your device. You don’t need to post it to YouTube."
+        },
+        {
+          "title": "2. Export an uncompressed WAV",
+          "body": "With FFmpeg installed, open a terminal in the folder containing the video and run: ffmpeg -i my-song.mp4 -map 0:a:0 -vn -c:a pcm_s16le -ar 44100 -ac 2 my-song.wav"
+        },
+        {
+          "title": "3. Check the audio file",
+          "body": "Play my-song.wav and make sure you can hear the singing. These settings export the first audio track as a 16-bit PCM WAV at 44.1 kHz in stereo. If you use an editor instead of FFmpeg, choose the same settings in its audio-only export. The homepage accepts one playable MP3 or PCM WAV, up to 80 MB and 5 minutes. Renaming a video to end in WAV won’t convert it."
+        }
+      ]
+    },
+    {
+      "id": "isolate-vocals",
+      "title": "Separate and save the singing",
+      "body": "The vocal stem is the separated singing, not the backing track. On first use, you’ll need an internet connection to load the separation model; your audio is processed on your device.",
+      "items": [
+        {
+          "title": "1. Choose the exported audio",
+          "body": "[Open Acapella Extractor](/), click Choose song, and select my-song.wav from your device."
+        },
+        {
+          "title": "2. Isolate and preview the vocals",
+          "body": "Click Isolate vocals and wait for the vocal stem. Play it and listen to the same line you heard in the original audio. Some accompaniment may still be audible."
+        },
+        {
+          "title": "3. Save the vocal stem",
+          "body": "Click Export PCM WAV to save my-song-vocals.wav."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to isolate vocals from your own YouTube video",
+    "inLanguage": "en",
+    "datePublished": "2026-12-23"
+  }
+}

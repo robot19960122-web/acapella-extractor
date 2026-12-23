@@ -70,6 +70,52 @@ export async function verifiedResource(entry, cache, fetcher = fetch, budget) {
   }
 }
 
+export async function verifyMediaResources(entries, { cache, fetcher = fetch, version, log = console.log }) {
+  // Start large downloads first so they get the most time within the shared
+  // deadline. Keep the original manifest order for output and the receipt.
+  const states = entries.map(entry => ({ entry, source: 'not-attempted' }));
+  const queue = [...states].sort((a, b) => b.entry.bytes - a.entry.bytes);
+  let next = 0;
+  let failure;
+  function report(state, verification) {
+    if (state.reported) return;
+    state.reported = true;
+    log(`[model] ${JSON.stringify({
+      event: 'media-resource', version, path: state.entry.path, pinnedUrl: state.entry.url,
+      sha256: state.entry.sha256, source: state.source, verification,
+      elapsedMs: state.started === undefined ? 0 : Math.round(performance.now() - state.started),
+    })}`);
+  }
+  try {
+    return await withDownloadDeadline(async budget => {
+      async function worker() {
+        while (!failure && next < queue.length) {
+          const state = queue[next++];
+          state.started = performance.now();
+          state.source = 'cache';
+          try {
+            state.bytes = await verifiedResource(state.entry, cache, (...args) => {
+              state.source = 'download';
+              return fetcher(...args);
+            }, budget);
+          } catch (error) {
+            failure ??= error;
+            report(state, 'failed');
+            return;
+          }
+          report(state, 'verified');
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(4, queue.length) }, worker));
+      if (failure) throw failure;
+      return states.map(({ entry, bytes }) => ({ entry, bytes }));
+    });
+  } finally {
+    // Include queued and still-running entries if the shared deadline expires.
+    for (const state of states) report(state, 'not-verified');
+  }
+}
+
 export async function prepareMediaAssets(project = process.cwd(), fetcher = fetch) {
   const root = await realpath(project);
   const selected = (await Promise.all(['app', 'components', 'lib'].map(name => used(join(root, name), root)))).some(Boolean);
@@ -98,13 +144,7 @@ export async function prepareMediaAssets(project = process.cwd(), fetcher = fetc
   }
   const start = performance.now();
   let verifiedAll = false;
-  const resources = await withDownloadDeadline(async budget => {
-    const verified = [];
-    for (const entry of manifest.resources) {
-      verified.push({ entry, bytes: await verifiedResource(entry, cache, fetcher, budget) });
-    }
-    return verified;
-  }).then(result => {
+  const resources = await verifyMediaResources(manifest.resources, { cache, fetcher, version: manifest.runtimeId }).then(result => {
     verifiedAll = true;
     return result;
   }).finally(() => {

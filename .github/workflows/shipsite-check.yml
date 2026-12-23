@@ -41,29 +41,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      # This checkout only names the caches. The check builds the sealed
-      # source, whose npm lifecycle selects its own model manifest digest.
-      - name: Read the package lockfile and pinned asset manifest
+      # Only the lockfile, to name the package cache after it. The check
+      # itself builds the sealed source it downloads, not this checkout.
+      - name: Read the lockfile the package cache is keyed on
+        if: ${{ runner.environment == 'github-hosted' }}
         uses: actions/checkout@v4
         with:
           path: repo
-          sparse-checkout: |
-            /package-lock.json
-            /scripts/media-runtime/manifest.json
+          sparse-checkout: /package-lock.json
           sparse-checkout-cone-mode: false
-      - name: Identify the pinned asset cache
-        id: model-manifest
-        shell: bash
-        run: |
-          digest=$(node -e 'console.log(require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync("repo/scripts/media-runtime/manifest.json")).digest("hex"))')
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - name: Restore pinned media assets before the build check
-        id: model-cache
-        continue-on-error: true
-        uses: actions/cache/restore@v4
-        with:
-          path: .shipsite-media-cache/v1/${{ steps.model-manifest.outputs.digest }}
-          key: shipsite-media-v1-${{ runner.os }}-${{ steps.model-manifest.outputs.digest }}
       - name: Restore downloaded packages
         id: npm-cache
         if: ${{ runner.environment == 'github-hosted' }}
@@ -80,7 +66,7 @@ jobs:
           path: |
             ~/.shipsite/qa
             ~/.cache/ms-playwright
-          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.105
+          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.106
       - name: Restore the quality ruler's kept page measurements
         id: ruler-cache
         continue-on-error: true
@@ -96,17 +82,7 @@ jobs:
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
           RULER_CACHE_FILE: ${{ github.workspace }}/.shipsite-ruler/ruler-routes.json
           RULER_CACHE_REUSE: "1"
-          SHIPSITE_MODEL_CACHE_DIR: ${{ github.workspace }}/.shipsite-media-cache/v1/${{ steps.model-manifest.outputs.digest }}
-          SHIPSITE_MODEL_CACHE_MANIFEST: ${{ steps.model-manifest.outputs.digest }}
-          SHIPSITE_MODEL_CACHE_HIT: ${{ steps.model-cache.outputs.cache-hit }}
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.105.tgz shipsite-link --ci-check
-      - name: Keep verified pinned media assets
-        if: ${{ success() && steps.model-cache.outputs.cache-hit != 'true' && hashFiles(format('.shipsite-media-cache/v1/{0}/**', steps.model-manifest.outputs.digest)) != '' }}
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: .shipsite-media-cache/v1/${{ steps.model-manifest.outputs.digest }}
-          key: shipsite-media-v1-${{ runner.os }}-${{ steps.model-manifest.outputs.digest }}
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.106.tgz shipsite-link --ci-check
       - name: Keep the quality ruler's page measurements
         if: ${{ always() && hashFiles('.shipsite-ruler/ruler-routes.json') != '' }}
         continue-on-error: true
@@ -178,7 +154,7 @@ jobs:
           path: |
             ~/.shipsite/qa
             ~/.cache/ms-playwright
-          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.105
+          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.106
       - name: Name this week's cache entry
         id: cache-week
         shell: bash
@@ -200,7 +176,7 @@ jobs:
           SHIPSITE_REPO_DIR: ${{ github.workspace }}/repo
           SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.105.tgz shipsite-link --agent-session
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.106.tgz shipsite-link --agent-session
       - name: See what is worth keeping
         id: keep
         if: ${{ always() && runner.environment == 'github-hosted' }}
@@ -270,14 +246,14 @@ jobs:
           path: |
             ~/.shipsite/qa
             ~/.cache/ms-playwright
-          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.105
+          key: shipsite-qa-${{ runner.os }}-${{ runner.arch }}-1.8.106
       - name: Run the ShipSite read-only session
         env:
           SHIPSITE_REPO_DIR: ${{ github.workspace }}/repo
           SHIPSITE_CHECK_ID: ${{ inputs.check_id }}
           SHIPSITE_VERSION_ID: ${{ inputs.version_id }}
           SHIPSITE_SESSION_REPOSITORY_ACCESS: read
-        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.105.tgz shipsite-link --agent-session
+        run: npx -y --package https://shipsite.ai/link/shipsite-link-1.8.106.tgz shipsite-link --agent-session
       - name: See what is worth keeping
         id: keep
         if: ${{ always() && runner.environment == 'github-hosted' }}

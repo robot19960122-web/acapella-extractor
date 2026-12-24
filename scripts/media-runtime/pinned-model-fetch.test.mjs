@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { stageEngine } from '../stage-engine.mjs';
+import { verifyMediaResources } from '../prepare-media-assets.mjs';
 
 const weight = Buffer.from('0123456789');
 const second = Buffer.from('other pinned file');
@@ -26,6 +27,64 @@ async function fixture(t, options = {}) {
     seed: (path, bytes) => writeFile(join(cache, assets[path]), bytes),
   };
 }
+
+const mediaVersion = 'test-pinned-v1';
+const mediaEntries = Object.entries(files).map(([path, bytes]) => ({
+  path, url: new URL(path, origin).href, bytes: bytes.length, sha256: sha256(bytes),
+}));
+
+function verifyFixtureMedia(cache, fetcher, records) {
+  return verifyMediaResources(mediaEntries, {
+    cache, fetcher, version: mediaVersion, log: line => records.push(JSON.parse(line.slice('[model] '.length))),
+  });
+}
+
+function assertVerifiedMedia(records, expectedSources) {
+  assert.equal(records.length, mediaEntries.length);
+  for (const entry of mediaEntries) {
+    const record = records.find(record => record.path === entry.path);
+    assert.equal(record.version, mediaVersion);
+    assert.equal(record.pinnedUrl, entry.url);
+    assert.equal(record.sha256, entry.sha256);
+    assert.equal(record.verification, 'verified');
+    assert.equal(record.source, expectedSources[entry.path]);
+    assert.ok(Number.isInteger(record.elapsedMs) && record.elapsedMs >= 0);
+  }
+}
+
+test('media preparation downloads a cold manifest, then verifies it again with the network disabled', async t => {
+  const { cache } = await fixture(t);
+  const cold = [], hot = [];
+  const fetchFixture = url => new Response(files[new URL(url).pathname.slice(1)]);
+  const result = await verifyFixtureMedia(cache, fetchFixture, cold);
+  assert.deepEqual(result, mediaEntries.map(entry => ({ entry, bytes: files[entry.path] })));
+  assertVerifiedMedia(cold, { 'weights-0.bin': 'download', 'weights-1.bin': 'download' });
+  assert.deepEqual(await verifyFixtureMedia(cache, networkForbidden, hot), result);
+  assertVerifiedMedia(hot, { 'weights-0.bin': 'cache', 'weights-1.bin': 'cache' });
+});
+
+test('media preparation re-fetches a same-size corrupt entry without downloading the verified entry', async t => {
+  const { cache, seed } = await fixture(t);
+  await seed('weights-0.bin', Buffer.alloc(weight.length));
+  await seed('weights-1.bin', second);
+  const records = [];
+  await verifyFixtureMedia(cache, url => {
+    assert.equal(new URL(url).pathname, '/weights-0.bin');
+    return new Response(weight);
+  }, records);
+  assertVerifiedMedia(records, { 'weights-0.bin': 'download', 'weights-1.bin': 'cache' });
+  assert.deepEqual(await readFile(join(cache, sha256(weight))), weight);
+});
+
+test('media preparation rejects a manifest when a missing entry cannot be verified', async t => {
+  const { cache, seed } = await fixture(t);
+  await seed('weights-1.bin', second);
+  const records = [];
+  await assert.rejects(verifyFixtureMedia(cache, () => new Response(Buffer.alloc(weight.length)), records), /Could not prepare weights-0\.bin/);
+  assert.equal(records.length, mediaEntries.length);
+  assert.equal(records.find(record => record.path === 'weights-0.bin').verification, 'failed');
+  await assert.rejects(access(join(cache, sha256(weight))), { code: 'ENOENT' });
+});
 
 const onlyWeight = { files: { 'weights-0.bin': weight } };
 const networkForbidden = () => assert.fail('verified cache must not access the network');

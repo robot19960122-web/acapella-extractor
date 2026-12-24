@@ -9,9 +9,10 @@
     "dev": "next dev",
     "predev": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/emit-static-assets.mjs",
     "test:model-cache": "node --test scripts/media-runtime/pinned-model-fetch.test.mjs",
-    "prebuild": "npm run test:model-cache && node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
+    "sync:model-cache": "node -e 'const { SHIPSITE_MODEL_CACHE_DIR: shared, SHIPSITE_MODEL_CACHE_MANIFEST: expected, SHIPSITE_MODEL_CACHE_HIT: hit } = process.env; if (!shared || !expected) process.exit(0); const fs = require(\"node:fs\"); const digest = require(\"node:crypto\").createHash(\"sha256\").update(fs.readFileSync(\"scripts/media-runtime/manifest.json\")).digest(\"hex\"); if (digest !== expected) { console.log(\"[model-cache] bypass: sealed manifest differs from workflow checkout\"); process.exit(0); } const local = \".cache/shipsite-media\"; const copy = { recursive: true, filter: path => !fs.lstatSync(path).isSymbolicLink() }; if (process.argv[1] === \"restore\" && fs.existsSync(shared)) { for (const path of [\".cache\", local]) { const info = fs.lstatSync(path, { throwIfNoEntry: false }); if (info && !info.isDirectory()) throw Error(\"Invalid model cache directory: \" + path); } fs.cpSync(shared, local, { ...copy, force: false }); } else if (process.argv[1] === \"save\" && hit !== \"true\" && fs.existsSync(\"public/__shipsite/media/ready.json\")) { fs.rmSync(shared, { recursive: true, force: true }); fs.cpSync(local, shared, copy); }' --",
+    "prebuild": "npm run test:model-cache && node scripts/copy-pdf-assets.mjs && npm run sync:model-cache -- restore && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
     "build": "next build",
-    "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs && node scripts/stage-engine.mjs",
+    "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs && node scripts/stage-engine.mjs && npm run sync:model-cache -- save",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "cf-build": "opennextjs-cloudflare build",
     "cf-preview": "opennextjs-cloudflare preview"
